@@ -1,0 +1,2134 @@
+{
+  "dataset": "CICIoV2024 (decimal)",
+  "split": {
+    "method": "chronological 70/15/15 blocks inside every recording",
+    "final_fit": "selected settings refitted on train + validation, tested once on test",
+    "rows": {
+      "train": 985750,
+      "val": 211234,
+      "test": 211235
+    },
+    "unseen_pattern_rows": {
+      "val_vs_train": 12302,
+      "test_vs_train": 23803,
+      "test_vs_final_fit": 15554
+    },
+    "test_unseen_by_class": {
+      "DoS": 9940,
+      "RPM": 4989,
+      "BENIGN": 625
+    }
+  },
+  "threshold": 0.5,
+  "validation_runs": {
+    "binary": [
+      {
+        "name": "Majority-class baseline",
+        "family": "baseline",
+        "params": {
+          "strategy": "always predict the most common class"
+        },
+        "complexity": 0,
+        "fit_seconds": 1.4,
+        "n_nodes": 0,
+        "val_primary": 0.0,
+        "val_unseen_primary": 0.0,
+        "val_brier": 0.26201274416050446,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "ID-only tree (shortcut check)",
+        "family": "diagnostic",
+        "params": {
+          "inputs": "CAN ID only"
+        },
+        "complexity": 0,
+        "fit_seconds": 4.26,
+        "n_nodes": 21,
+        "val_primary": 1.0,
+        "val_unseen_primary": 1.0,
+        "val_brier": 0.0,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "6",
+          "class_weight": "None"
+        },
+        "complexity": 6,
+        "fit_seconds": 4.85,
+        "n_nodes": 13,
+        "val_primary": 0.9768740179314169,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.011502236187267008,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "6",
+          "class_weight": "balanced"
+        },
+        "complexity": 6.1,
+        "fit_seconds": 7.3,
+        "n_nodes": 19,
+        "val_primary": 0.9768740179314169,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.011656996159839615,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 12,
+        "fit_seconds": 4.16,
+        "n_nodes": 15,
+        "val_primary": 1.0,
+        "val_unseen_primary": 1.0,
+        "val_brier": 0.0,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "12",
+          "class_weight": "balanced"
+        },
+        "complexity": 12.1,
+        "fit_seconds": 8.06,
+        "n_nodes": 25,
+        "val_primary": 0.9769118435403072,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 99,
+        "fit_seconds": 4.77,
+        "n_nodes": 15,
+        "val_primary": 1.0,
+        "val_unseen_primary": 1.0,
+        "val_brier": 0.0,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "None",
+          "class_weight": "balanced"
+        },
+        "complexity": 99.1,
+        "fit_seconds": 7.78,
+        "n_nodes": 25,
+        "val_primary": 0.9769118435403072,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 112,
+        "fit_seconds": 11.45,
+        "n_nodes": 2602,
+        "val_primary": 0.9769685767097966,
+        "val_unseen_primary": 0.9436352121595947,
+        "val_brier": 0.004032091424675953,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 112.1,
+        "fit_seconds": 24.58,
+        "n_nodes": 3126,
+        "val_primary": 1.0,
+        "val_unseen_primary": 1.0,
+        "val_brier": 0.0025662231048534903,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 199,
+        "fit_seconds": 9.04,
+        "n_nodes": 2602,
+        "val_primary": 0.9769685767097966,
+        "val_unseen_primary": 0.9436352121595947,
+        "val_brier": 0.004032091424675953,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 199.1,
+        "fit_seconds": 24.26,
+        "n_nodes": 3124,
+        "val_primary": 1.0,
+        "val_unseen_primary": 1.0,
+        "val_brier": 0.0025248473257146096,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "6",
+          "class_weight": "None"
+        },
+        "complexity": 6.5,
+        "fit_seconds": 4.91,
+        "n_nodes": 15,
+        "val_primary": 0.9999457926024973,
+        "val_unseen_primary": 0.9998715148400359,
+        "val_brier": 2.840451821203026e-05,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "6",
+          "class_weight": "balanced"
+        },
+        "complexity": 6.6,
+        "fit_seconds": 8.92,
+        "n_nodes": 21,
+        "val_primary": 0.9978724938698976,
+        "val_unseen_primary": 0.9949723050703025,
+        "val_brier": 0.0010713109570084259,
+        "val_fpr": 0.0006428380756260862
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 12.5,
+        "fit_seconds": 4.82,
+        "n_nodes": 15,
+        "val_primary": 0.9999457926024973,
+        "val_unseen_primary": 0.9998715148400359,
+        "val_brier": 2.840451821203026e-05,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "12",
+          "class_weight": "balanced"
+        },
+        "complexity": 12.6,
+        "fit_seconds": 8.07,
+        "n_nodes": 23,
+        "val_primary": 0.9769685767097966,
+        "val_unseen_primary": 0.9436352121595947,
+        "val_brier": 0.011797343230729902,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 99.5,
+        "fit_seconds": 4.5,
+        "n_nodes": 15,
+        "val_primary": 0.9999457926024973,
+        "val_unseen_primary": 0.9998715148400359,
+        "val_brier": 2.840451821203026e-05,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "None",
+          "class_weight": "balanced"
+        },
+        "complexity": 99.6,
+        "fit_seconds": 7.45,
+        "n_nodes": 23,
+        "val_primary": 0.9769685767097966,
+        "val_unseen_primary": 0.9436352121595947,
+        "val_brier": 0.011797343230729902,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 112.5,
+        "fit_seconds": 10.48,
+        "n_nodes": 2882,
+        "val_primary": 0.9769118435403072,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.0053849067858394,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 112.6,
+        "fit_seconds": 27.14,
+        "n_nodes": 3624,
+        "val_primary": 0.9769118435403072,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.0055684037607582094,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 199.5,
+        "fit_seconds": 10.5,
+        "n_nodes": 2882,
+        "val_primary": 0.9769118435403072,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.0053849067858394,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 199.6,
+        "fit_seconds": 30.14,
+        "n_nodes": 3624,
+        "val_primary": 0.9769118435403072,
+        "val_unseen_primary": 0.9434918336877347,
+        "val_brier": 0.0055684037607582094,
+        "val_fpr": 0.0
+      }
+    ],
+    "multiclass": [
+      {
+        "name": "Majority-class baseline",
+        "family": "baseline",
+        "params": {
+          "strategy": "always predict the most common class"
+        },
+        "complexity": 0,
+        "fit_seconds": 0.88,
+        "n_nodes": 0,
+        "val_primary": 0.1549842323231044,
+        "val_unseen_primary": 0.02421101485148515,
+        "val_brier": 0.26201274416050446,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "ID-only tree (shortcut check)",
+        "family": "diagnostic",
+        "params": {
+          "inputs": "CAN ID only"
+        },
+        "complexity": 0,
+        "fit_seconds": 2.03,
+        "n_nodes": 21,
+        "val_primary": 0.6734273536806793,
+        "val_unseen_primary": 0.5,
+        "val_brier": 0.04542810832506864,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "6",
+          "class_weight": "None"
+        },
+        "complexity": 6,
+        "fit_seconds": 2.83,
+        "n_nodes": 17,
+        "val_primary": 0.7450719105297724,
+        "val_unseen_primary": 0.6843934288121314,
+        "val_brier": 0.025237149426205148,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "6",
+          "class_weight": "balanced"
+        },
+        "complexity": 6.1,
+        "fit_seconds": 6.01,
+        "n_nodes": 27,
+        "val_primary": 0.9661246211297924,
+        "val_unseen_primary": 0.6249355930677172,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 12,
+        "fit_seconds": 2.9,
+        "n_nodes": 23,
+        "val_primary": 0.9176747307382459,
+        "val_unseen_primary": 0.7497856530437268,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "12",
+          "class_weight": "balanced"
+        },
+        "complexity": 12.1,
+        "fit_seconds": 5.43,
+        "n_nodes": 27,
+        "val_primary": 0.9661246211297924,
+        "val_unseen_primary": 0.6249355930677172,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 99,
+        "fit_seconds": 2.5,
+        "n_nodes": 23,
+        "val_primary": 0.9176747307382459,
+        "val_unseen_primary": 0.7497856530437268,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw",
+          "max_depth": "None",
+          "class_weight": "balanced"
+        },
+        "complexity": 99.1,
+        "fit_seconds": 6.41,
+        "n_nodes": 27,
+        "val_primary": 0.9661246211297924,
+        "val_unseen_primary": 0.6249355930677172,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 112,
+        "fit_seconds": 10.35,
+        "n_nodes": 3810,
+        "val_primary": 0.9086977619177903,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.014236895575522882,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 112.1,
+        "fit_seconds": 27.63,
+        "n_nodes": 5276,
+        "val_primary": 0.94554353852006,
+        "val_unseen_primary": 0.323664391621558,
+        "val_brier": 0.014446711631651765,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 199,
+        "fit_seconds": 10.72,
+        "n_nodes": 3810,
+        "val_primary": 0.9086977619177903,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.014236895575522882,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 199.1,
+        "fit_seconds": 26.9,
+        "n_nodes": 5290,
+        "val_primary": 0.94554353852006,
+        "val_unseen_primary": 0.323664391621558,
+        "val_brier": 0.014446711230199687,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "6",
+          "class_weight": "None"
+        },
+        "complexity": 6.5,
+        "fit_seconds": 4.65,
+        "n_nodes": 27,
+        "val_primary": 0.7413579229269011,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.04172113302168778,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "6",
+          "class_weight": "balanced"
+        },
+        "complexity": 6.6,
+        "fit_seconds": 7.11,
+        "n_nodes": 27,
+        "val_primary": 0.8555790287083878,
+        "val_unseen_primary": 0.3545972163644032,
+        "val_brier": 0.0935341584357376,
+        "val_fpr": 0.040945516749200536
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 12.5,
+        "fit_seconds": 4.02,
+        "n_nodes": 31,
+        "val_primary": 0.9086977619177903,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.02837611369381823,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "12",
+          "class_weight": "balanced"
+        },
+        "complexity": 12.6,
+        "fit_seconds": 6.29,
+        "n_nodes": 33,
+        "val_primary": 0.9661246211297924,
+        "val_unseen_primary": 0.6249355930677172,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 99.5,
+        "fit_seconds": 4.2,
+        "n_nodes": 31,
+        "val_primary": 0.9086977619177903,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.02837611369381823,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Decision Tree",
+        "family": "dt",
+        "params": {
+          "features": "raw + engineered",
+          "max_depth": "None",
+          "class_weight": "balanced"
+        },
+        "complexity": 99.6,
+        "fit_seconds": 6.87,
+        "n_nodes": 33,
+        "val_primary": 0.9661246211297924,
+        "val_unseen_primary": 0.6249355930677172,
+        "val_brier": 0.011825747748941932,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "complexity": 112.5,
+        "fit_seconds": 12.28,
+        "n_nodes": 3762,
+        "val_primary": 0.9086977619177903,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.01607873259039738,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 112.6,
+        "fit_seconds": 30.37,
+        "n_nodes": 4852,
+        "val_primary": 0.94554353852006,
+        "val_unseen_primary": 0.323664391621558,
+        "val_brier": 0.016534094890027173,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "None"
+        },
+        "complexity": 199.5,
+        "fit_seconds": 11.69,
+        "n_nodes": 3762,
+        "val_primary": 0.9086977619177903,
+        "val_unseen_primary": 0.3751499400239904,
+        "val_brier": 0.01607873259039738,
+        "val_fpr": 0.0
+      },
+      {
+        "name": "Random Forest",
+        "family": "rf",
+        "params": {
+          "features": "raw + engineered",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "balanced_subsample"
+        },
+        "complexity": 199.6,
+        "fit_seconds": 26.79,
+        "n_nodes": 4852,
+        "val_primary": 0.94554353852006,
+        "val_unseen_primary": 0.323664391621558,
+        "val_brier": 0.016534094890027173,
+        "val_fpr": 0.0
+      }
+    ]
+  },
+  "selection": {
+    "binary": {
+      "best_dt": 4,
+      "best_rf": 11,
+      "selected": 4,
+      "baseline": 0,
+      "diagnostic": 1
+    },
+    "multiclass": {
+      "best_dt": 3,
+      "best_rf": 9,
+      "selected": 3,
+      "baseline": 0,
+      "diagnostic": 1
+    }
+  },
+  "selected_role": {
+    "binary": "best_dt",
+    "multiclass": "best_dt"
+  },
+  "test": {
+    "binary": {
+      "baseline": {
+        "label": "Majority-class baseline",
+        "params": {
+          "strategy": "always predict the most common class"
+        },
+        "selected": false,
+        "test": {
+          "n": 211235,
+          "accuracy": 0.8689895140483348,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0,
+          "confusion_matrix": [
+            [
+              183561,
+              0
+            ],
+            [
+              27674,
+              0
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 0.04018258968754018,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0,
+          "confusion_matrix": [
+            [
+              625,
+              0
+            ],
+            [
+              14929,
+              0
+            ]
+          ]
+        }
+      },
+      "diagnostic": {
+        "label": "ID-only tree (shortcut check)",
+        "params": {
+          "inputs": "CAN ID only"
+        },
+        "selected": false,
+        "test": {
+          "n": 211235,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": [
+            [
+              183561,
+              0
+            ],
+            [
+              0,
+              27674
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": [
+            [
+              625,
+              0
+            ],
+            [
+              0,
+              14929
+            ]
+          ]
+        }
+      },
+      "best_dt": {
+        "label": "Decision Tree",
+        "params": {
+          "features": "raw",
+          "max_depth": "12",
+          "class_weight": "None"
+        },
+        "selected": true,
+        "test": {
+          "n": 211235,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": [
+            [
+              183561,
+              0
+            ],
+            [
+              0,
+              27674
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": [
+            [
+              625,
+              0
+            ],
+            [
+              0,
+              14929
+            ]
+          ]
+        }
+      },
+      "best_rf": {
+        "label": "Random Forest",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "None",
+          "class_weight": "balanced_subsample"
+        },
+        "selected": false,
+        "test": {
+          "n": 211235,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": [
+            [
+              183561,
+              0
+            ],
+            [
+              0,
+              27674
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": [
+            [
+              625,
+              0
+            ],
+            [
+              0,
+              14929
+            ]
+          ]
+        }
+      }
+    },
+    "multiclass": {
+      "baseline": {
+        "label": "Majority-class baseline",
+        "params": {
+          "strategy": "always predict the most common class"
+        },
+        "selected": false,
+        "test": {
+          "n": 211235,
+          "accuracy": 0.8689895140483348,
+          "macro_f1": 0.15498383975521535,
+          "weighted_f1": 0.8080759895653775,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.8689895140483348,
+              "recall": 1.0,
+              "f1": 0.9299030385312921,
+              "support": 183561
+            },
+            "DoS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 11200
+            },
+            "GAS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1499
+            },
+            "RPM": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 8235
+            },
+            "SPEED": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3743
+            },
+            "STEERING_WHEEL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2997
+            }
+          },
+          "confusion_matrix": [
+            [
+              183561,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              11200,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1499,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8235,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3743,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2997,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 0.04018258968754018,
+          "macro_f1": 0.025753548839030017,
+          "weighted_f1": 0.00310453285799031,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.04018258968754018,
+              "recall": 1.0,
+              "f1": 0.07726064651709005,
+              "support": 625
+            },
+            "DoS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 9940
+            },
+            "RPM": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4989
+            }
+          },
+          "confusion_matrix": [
+            [
+              625,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9940,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4989,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "diagnostic": {
+        "label": "ID-only tree (shortcut check)",
+        "params": {
+          "inputs": "CAN ID only"
+        },
+        "selected": false,
+        "test": {
+          "n": 211235,
+          "accuracy": 0.9751840367363364,
+          "macro_f1": 0.626427781871776,
+          "weighted_f1": 0.9657717551650269,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 183561
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11200
+            },
+            "GAS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1499
+            },
+            "RPM": {
+              "precision": 0.6110410328708169,
+              "recall": 1.0,
+              "f1": 0.7585666912306559,
+              "support": 8235
+            },
+            "SPEED": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3743
+            },
+            "STEERING_WHEEL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2997
+            }
+          },
+          "confusion_matrix": [
+            [
+              183561,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              11200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1499,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8235,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3743,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2997
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 625
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9940
+            },
+            "RPM": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4989
+            }
+          },
+          "confusion_matrix": [
+            [
+              625,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9940,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4989,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "best_dt": {
+        "label": "Decision Tree",
+        "params": {
+          "features": "raw",
+          "max_depth": "6",
+          "class_weight": "balanced"
+        },
+        "selected": true,
+        "test": {
+          "n": 211235,
+          "accuracy": 0.9999857978081284,
+          "macro_f1": 0.9999682743082351,
+          "weighted_f1": 0.9999857965724599,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9999836569261947,
+              "recall": 1.0,
+              "f1": 0.9999918283963227,
+              "support": 183561
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11200
+            },
+            "GAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1499
+            },
+            "RPM": {
+              "precision": 1.0,
+              "recall": 0.9996357012750455,
+              "f1": 0.999817817453088,
+              "support": 8235
+            },
+            "SPEED": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 3743
+            },
+            "STEERING_WHEEL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2997
+            }
+          },
+          "confusion_matrix": [
+            [
+              183561,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              11200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1499,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              8232,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3743,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2997
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 625
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9940
+            },
+            "RPM": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4989
+            }
+          },
+          "confusion_matrix": [
+            [
+              625,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9940,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4989,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "best_rf": {
+        "label": "Random Forest",
+        "params": {
+          "features": "raw",
+          "n_estimators": "100",
+          "max_depth": "12",
+          "class_weight": "balanced_subsample"
+        },
+        "selected": false,
+        "test": {
+          "n": 211235,
+          "accuracy": 0.9763817549175089,
+          "macro_f1": 0.8609226885091497,
+          "weighted_f1": 0.9759728736197921,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 183561
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11200
+            },
+            "GAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1499
+            },
+            "RPM": {
+              "precision": 1.0,
+              "recall": 0.3941712204007286,
+              "f1": 0.5654559707342566,
+              "support": 8235
+            },
+            "SPEED": {
+              "precision": 0.4286532295006871,
+              "recall": 1.0,
+              "f1": 0.6000801603206413,
+              "support": 3743
+            },
+            "STEERING_WHEEL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2997
+            }
+          },
+          "confusion_matrix": [
+            [
+              183561,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              11200,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1499,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3246,
+              4989,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              3743,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2997
+            ]
+          ]
+        },
+        "test_unseen": {
+          "n": 15554,
+          "accuracy": 0.6792464960781792,
+          "macro_f1": 0.6666666666666666,
+          "weighted_f1": 0.6792464960781792,
+          "false_positive_rate": 0.0,
+          "per_class": {
+            "BENIGN": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 625
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9940
+            },
+            "RPM": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4989
+            }
+          },
+          "confusion_matrix": [
+            [
+              625,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              9940,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4989,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "random_split_check": {
+    "binary": {
+      "n": 211233,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "confusion_matrix": [
+        [
+          183561,
+          0
+        ],
+        [
+          0,
+          27672
+        ]
+      ]
+    },
+    "multiclass": {
+      "n": 211233,
+      "accuracy": 0.9999952658912197,
+      "macro_f1": 0.9999894259960662,
+      "weighted_f1": 0.9999952657539394,
+      "false_positive_rate": 0.0,
+      "per_class": {
+        "BENIGN": {
+          "precision": 0.9999945522493763,
+          "recall": 1.0,
+          "f1": 0.9999972761172686,
+          "support": 183561
+        },
+        "DoS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11199
+        },
+        "GAS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1499
+        },
+        "RPM": {
+          "precision": 1.0,
+          "recall": 0.9998785670916819,
+          "f1": 0.9999392798591292,
+          "support": 8235
+        },
+        "SPEED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3743
+        },
+        "STEERING_WHEEL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2996
+        }
+      },
+      "confusion_matrix": [
+        [
+          183561,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11199,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1499,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          8234,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3743,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2996
+        ]
+      ]
+    }
+  },
+  "train_only_check": {
+    "binary": {
+      "test": {
+        "n": 211235,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": [
+          [
+            183561,
+            0
+          ],
+          [
+            0,
+            27674
+          ]
+        ]
+      },
+      "test_unseen": {
+        "n": 23803,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": [
+          [
+            626,
+            0
+          ],
+          [
+            0,
+            23177
+          ]
+        ]
+      }
+    },
+    "multiclass": {
+      "test": {
+        "n": 211235,
+        "accuracy": 0.9822661964163136,
+        "macro_f1": 0.8316195314429896,
+        "weighted_f1": 0.9734959557102729,
+        "false_positive_rate": 0.0,
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.9800007474360275,
+            "recall": 1.0,
+            "f1": 0.9898993712048492,
+            "support": 183561
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 11200
+          },
+          "GAS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1499
+          },
+          "RPM": {
+            "precision": 1.0,
+            "recall": 0.9996357012750455,
+            "f1": 0.999817817453088,
+            "support": 8235
+          },
+          "SPEED": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3743
+          },
+          "STEERING_WHEEL": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 2997
+          }
+        },
+        "confusion_matrix": [
+          [
+            183561,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            11200,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1499,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            8232,
+            0,
+            0
+          ],
+          [
+            3743,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2997
+          ]
+        ]
+      },
+      "test_unseen": {
+        "n": 23803,
+        "accuracy": 0.8426248792169054,
+        "macro_f1": 0.56257950438328,
+        "weighted_f1": 0.8229766353810981,
+        "false_positive_rate": 0.0,
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.14318389752973468,
+            "recall": 1.0,
+            "f1": 0.250500200080032,
+            "support": 626
+          },
+          "DoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 11199
+          },
+          "RPM": {
+            "precision": 1.0,
+            "recall": 0.9996357012750455,
+            "f1": 0.999817817453088,
+            "support": 8235
+          },
+          "SPEED": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3743
+          }
+        },
+        "confusion_matrix": [
+          [
+            626,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            11199,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            8232,
+            0,
+            0
+          ],
+          [
+            3743,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "latency": {
+    "batch_rows": 211235,
+    "batch_seconds": 0.085,
+    "microseconds_per_row_batch": 0.4,
+    "single_row_ms_median": 5.65,
+    "single_row_ms_p95": 8.97,
+    "hardware": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel (20 logical CPUs)"
+  },
+  "feature_importance": {
+    "permutation_val_macro_f1": [
+      {
+        "feature": "ID",
+        "mean": 0.6642006202785852,
+        "std": 0.003206439556356557
+      },
+      {
+        "feature": "DATA_7",
+        "mean": 0.17131811325206847,
+        "std": 0.002286456994836653
+      },
+      {
+        "feature": "DATA_1",
+        "mean": 0.07260505178934677,
+        "std": 0.0011416902926181594
+      },
+      {
+        "feature": "DATA_3",
+        "mean": 0.05761635458159424,
+        "std": 0.0014132808505600398
+      },
+      {
+        "feature": "DATA_0",
+        "mean": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "DATA_2",
+        "mean": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "DATA_4",
+        "mean": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "DATA_5",
+        "mean": 0.0,
+        "std": 0.0
+      },
+      {
+        "feature": "DATA_6",
+        "mean": 0.0,
+        "std": 0.0
+      }
+    ],
+    "impurity": [
+      {
+        "feature": "ID",
+        "importance": 0.7026621058052265
+      },
+      {
+        "feature": "DATA_7",
+        "importance": 0.1554902376483689
+      },
+      {
+        "feature": "DATA_3",
+        "importance": 0.1043891369770207
+      },
+      {
+        "feature": "DATA_0",
+        "importance": 0.016439076037173237
+      },
+      {
+        "feature": "DATA_6",
+        "importance": 0.01389241835801714
+      },
+      {
+        "feature": "DATA_4",
+        "importance": 0.007127025174049073
+      },
+      {
+        "feature": "DATA_5",
+        "importance": 1.4449639416778334e-13
+      },
+      {
+        "feature": "DATA_1",
+        "importance": 0.0
+      },
+      {
+        "feature": "DATA_2",
+        "importance": 0.0
+      }
+    ],
+    "model": "selected multiclass settings"
+  },
+  "bundle": {
+    "binary_model": {
+      "name": "Decision Tree",
+      "params": {
+        "features": "raw",
+        "max_depth": "12",
+        "class_weight": "None"
+      }
+    },
+    "multi_model": {
+      "name": "Decision Tree",
+      "params": {
+        "features": "raw",
+        "max_depth": "6",
+        "class_weight": "balanced"
+      }
+    },
+    "fitted_on": "train + validation blocks (85 % of every recording)",
+    "trained_at": "2026-12-14T11:14:32",
+    "versions": {
+      "python": "3.12.9",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.2.3",
+      "numpy": "2.2.6"
+    }
+  },
+  "training_seconds_total": 737.9
+}
