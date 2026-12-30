@@ -1,0 +1,139 @@
+{
+  "n_rows": 1408219,
+  "n_unique_patterns": 3588,
+  "missing_values": 0,
+  "classes": {
+    "BENIGN": {
+      "rows": 1223737,
+      "unique_patterns": 3547,
+      "n_can_ids": 72,
+      "can_ids": null,
+      "ids_also_in_benign": null
+    },
+    "DoS": {
+      "rows": 74663,
+      "unique_patterns": 21,
+      "n_can_ids": 1,
+      "can_ids": [
+        291
+      ],
+      "ids_also_in_benign": []
+    },
+    "GAS": {
+      "rows": 9991,
+      "unique_patterns": 2,
+      "n_can_ids": 1,
+      "can_ids": [
+        513
+      ],
+      "ids_also_in_benign": []
+    },
+    "RPM": {
+      "rows": 54900,
+      "unique_patterns": 10,
+      "n_can_ids": 2,
+      "can_ids": [
+        476,
+        513
+      ],
+      "ids_also_in_benign": []
+    },
+    "SPEED": {
+      "rows": 24951,
+      "unique_patterns": 5,
+      "n_can_ids": 2,
+      "can_ids": [
+        344,
+        513
+      ],
+      "ids_also_in_benign": []
+    },
+    "STEERING_WHEEL": {
+      "rows": 19977,
+      "unique_patterns": 3,
+      "n_can_ids": 1,
+      "can_ids": [
+        128
+      ],
+      "ids_also_in_benign": []
+    }
+  },
+  "patterns_with_conflicting_labels": 0,
+  "n_benign_can_ids": 72,
+  "test_rows_seen_in_train": {
+    "random_split": 0.9980353448561541,
+    "chronological_split": 0.8873150756266717
+  },
+  "split_sizes": {
+    "train": 985750,
+    "test": 211235,
+    "val": 211234
+  },
+  "test_unseen_by_class": {
+    "BENIGN": 626,
+    "DoS": 11199,
+    "GAS": 0,
+    "RPM": 8235,
+    "SPEED": 3743,
+    "STEERING_WHEEL": 0
+  },
+  "attack_ids_by_split": {
+    "DoS": {
+      "train": {
+        "291": 52264
+      },
+      "val": {
+        "291": 11199
+      },
+      "test": {
+        "291": 11200
+      }
+    },
+    "GAS": {
+      "train": {
+        "513": 6993
+      },
+      "val": {
+        "513": 1499
+      },
+      "test": {
+        "513": 1499
+      }
+    },
+    "RPM": {
+      "train": {
+        "476": 34937,
+        "513": 3493
+      },
+      "val": {
+        "513": 8235
+      },
+      "test": {
+        "513": 8235
+      }
+    },
+    "SPEED": {
+      "train": {
+        "344": 17465
+      },
+      "val": {
+        "344": 2497,
+        "513": 1246
+      },
+      "test": {
+        "513": 3743
+      }
+    },
+    "STEERING_WHEEL": {
+      "train": {
+        "128": 13983
+      },
+      "val": {
+        "128": 2997
+      },
+      "test": {
+        "128": 2997
+      }
+    }
+  }
+}
